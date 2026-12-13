@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nom provisoire, voir docs/perimetre.md. -->
+    <string name="app_name" translatable="false">Graph App</string>
+
+    <!-- Actions -->
+    <string name="action_add_source">Add a source</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_test">Test</string>
+    <string name="action_add">Add</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_allow_access">Allow access</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_delete_source">Delete source</string>
+    <string name="action_choose_value">Choose this value</string>
+    <string name="action_expand">Expand</string>
+    <string name="action_collapse">Collapse</string>
+
+    <!-- Écran d'accueil -->
+    <string name="empty_sources_title">No source yet</string>
+    <string name="empty_sources_body">Add the URL of a JSON API, then choose the values to show.</string>
+    <string name="source_loading">Loading…</string>
+    <string name="source_updated_at">Updated at %1$s</string>
+    <string name="source_no_values">No value chosen yet. Tap to edit this source.</string>
+    <string name="value_unavailable">Not available</string>
+
+    <!-- Éditeur de source -->
+    <string name="editor_title_new">New source</string>
+    <string name="editor_title_edit">Edit source</string>
+    <string name="field_url">API URL</string>
+    <string name="error_url_invalid">Enter a web address, such as http://192.168.1.10:3000/api</string>
+    <string name="advanced_options">Advanced options</string>
+    <string name="field_headers">HTTP headers</string>
+    <string name="field_headers_help">One per line, for example Authorization: Bearer abc123</string>
+    <string name="error_header_line">Line %1$d is not a header. Expected format: Name: value</string>
+    <string name="section_chosen_values">Chosen values</string>
+    <string name="section_response">Response</string>
+    <string name="response_hint">Tap a value to show it.</string>
+    <string name="tree_root">Value</string>
+    <string name="state_chosen">Chosen</string>
+
+    <!-- Choix d'une valeur -->
+    <string name="value_dialog_add">Add this value</string>
+    <string name="value_dialog_edit">Edit value</string>
+    <string name="field_label">Label</string>
+    <string name="field_unit">Unit (optional)</string>
+    <string name="field_decimals">Decimals</string>
+    <string name="decimals_auto">Auto</string>
+    <string name="value_yes">Yes</string>
+    <string name="value_no">No</string>
+
+    <!-- Confirmations -->
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="delete_title">Delete this source?</string>
+    <string name="delete_body">Its values will be deleted too.</string>
+    <string name="delete_confirm">Delete</string>
+
+    <!-- Erreurs de requête -->
+    <string name="error_invalid_url">Invalid address. Edit the source to fix it.</string>
+    <string name="error_local_network">To reach a server on your local network, Android requires the “Nearby devices” permission. The app only uses it to query the addresses you enter.</string>
+    <string name="error_unknown_host">Server not found. Check the address.</string>
+    <string name="error_unreachable">Server unreachable. Is the phone on the right network?</string>
+    <string name="error_timeout">The server took too long to respond.</string>
+    <string name="error_http">The server responded with error %1$d.</string>
+    <string name="error_tls">Secure connection failed. Check the server certificate.</string>
+    <string name="error_not_json">The response is not valid JSON.</string>
+    <string name="error_too_large">The response is too large (over 2 MB).</string>
+    <string name="error_network">Network error: %1$s</string>
+    <string name="error_network_unknown">Unknown network error.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les sources sont des URL saisies par l'utilisateur, souvent des API locales
+     sans HTTPS (ex. http://192.168.1.10:3000). Depuis Android 9, le HTTP non
+     chiffré est bloqué par défaut : on l'autorise explicitement. Une liste de
+     domaines ne suffirait pas, les adresses locales ne sont pas connues
+     d'avance. Choix délibéré, d'où l'avertissement lint désactivé. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Typographie : apostrophe ’, espace insécable ( ) avant « ? », « : » et « ! ». -->
+<resources>
+    <!-- Actions -->
+    <string name="action_add_source">Ajouter une source</string>
+    <string name="action_refresh">Actualiser</string>
+    <string name="action_back">Retour</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_test">Tester</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_remove">Retirer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_allow_access">Autoriser l’accès</string>
+    <string name="action_open_settings">Ouvrir les réglages</string>
+    <string name="action_delete_source">Supprimer la source</string>
+    <string name="action_choose_value">Choisir cette valeur</string>
+    <string name="action_expand">Déplier</string>
+    <string name="action_collapse">Replier</string>
+
+    <!-- Écran d'accueil -->
+    <string name="empty_sources_title">Aucune source pour l’instant</string>
+    <string name="empty_sources_body">Ajoutez l’URL d’une API JSON, puis choisissez les valeurs à afficher.</string>
+    <string name="source_loading">Chargement…</string>
+    <string name="source_updated_at">Mis à jour à %1$s</string>
+    <string name="source_no_values">Aucune valeur choisie. Touchez pour modifier cette source.</string>
+    <string name="value_unavailable">Indisponible</string>
+
+    <!-- Éditeur de source -->
+    <string name="editor_title_new">Nouvelle source</string>
+    <string name="editor_title_edit">Modifier la source</string>
+    <string name="field_url">URL de l’API</string>
+    <string name="error_url_invalid">Saisissez une adresse web, par exemple http://192.168.1.10:3000/api</string>
+    <string name="advanced_options">Options avancées</string>
+    <string name="field_headers">En-têtes HTTP</string>
+    <string name="field_headers_help">Un par ligne, par exemple Authorization: Bearer abc123</string>
+    <string name="error_header_line">La ligne %1$d n’est pas un en-tête. Format attendu : Nom: valeur</string>
+    <string name="section_chosen_values">Valeurs choisies</string>
+    <string name="section_response">Réponse</string>
+    <string name="response_hint">Touchez une valeur pour l’afficher.</string>
+    <string name="tree_root">Valeur</string>
+    <string name="state_chosen">Choisie</string>
+
+    <!-- Choix d'une valeur -->
+    <string name="value_dialog_add">Ajouter cette valeur</string>
+    <string name="value_dialog_edit">Modifier la valeur</string>
+    <string name="field_label">Libellé</string>
+    <string name="field_unit">Unité (facultatif)</string>
+    <string name="field_decimals">Décimales</string>
+    <string name="decimals_auto">Auto</string>
+    <string name="value_yes">Oui</string>
+    <string name="value_no">Non</string>
+
+    <!-- Confirmations -->
+    <string name="discard_title">Abandonner les modifications ?</string>
+    <string name="discard_confirm">Abandonner</string>
+    <string name="delete_title">Supprimer cette source ?</string>
+    <string name="delete_body">Ses valeurs seront supprimées aussi.</string>
+    <string name="delete_confirm">Supprimer</string>
+
+    <!-- Erreurs de requête -->
+    <string name="error_invalid_url">Adresse invalide. Modifiez la source pour la corriger.</string>
+    <string name="error_local_network">Pour joindre un serveur de votre réseau local, Android demande l’autorisation « Appareils à proximité ». L’app ne s’en sert que pour interroger les adresses que vous saisissez.</string>
+    <string name="error_unknown_host">Serveur introuvable. Vérifiez l’adresse.</string>
+    <string name="error_unreachable">Serveur injoignable. Le téléphone est-il sur le bon réseau ?</string>
+    <string name="error_timeout">Le serveur a mis trop de temps à répondre.</string>
+    <string name="error_http">Le serveur a répondu par l’erreur %1$d.</string>
+    <string name="error_tls">Échec de la connexion sécurisée. Vérifiez le certificat du serveur.</string>
+    <string name="error_not_json">La réponse n’est pas du JSON valide.</string>
+    <string name="error_too_large">La réponse est trop volumineuse (plus de 2 Mo).</string>
+    <string name="error_network">Erreur réseau : %1$s</string>
+    <string name="error_network_unknown">Erreur réseau inconnue.</string>
+</resources>

@@ -82,6 +82,10 @@ Volontairement, pour rester simple :
 - Export / import d'une configuration, pour partager un widget prêt à l'emploi.
 - Sélection dans les tableaux par clé plutôt que par position (`[0]` casse si
   l'ordre des éléments change).
+- Libellé proposé plus malin : pour `devices.bureau.temperature`, l'app propose
+  « Temperature » ; avec quatre pièces, il faut le retaper quatre fois.
+  Proposer la clé parente (« Bureau ») quand la dernière clé se répète d'un
+  objet à l'autre. Constaté en test du jalon 1 ; pourrait entrer en V1.
 
 ## Contraintes Android
 
@@ -116,7 +120,9 @@ la publier : les finitions comptent dès le départ.
 - **Gratuite et open source** : pas de publicité, pas de pistage, aucune
   dépendance propriétaire (Firebase, Crashlytics…). Cela garde ouverte une
   publication sur F-Droid en plus du Play Store.
-- **Permissions** : Internet uniquement.
+- **Permissions** : Internet, et accès au réseau local (« Appareils à
+  proximité ») sur Android 17 et suivants, demandé seulement si l'utilisateur
+  saisit une adresse locale. Voir la décision du 2026-12-13 plus bas.
 - **Politique de confidentialité** exigée par le Play Store : courte, puisque
   aucune donnée ne quitte le téléphone en dehors des requêtes vers les URL
   saisies par l'utilisateur.
@@ -130,7 +136,7 @@ la publier : les finitions comptent dès le départ.
 ## Jalons
 
 1. **Source et sélection** : saisir une URL, afficher l'arbre JSON, choisir une
-   valeur et la voir formatée dans l'app.
+   valeur et la voir formatée dans l'app. *Terminé le 2026-12-13.*
 2. **Widget à une valeur** : rafraîchissement périodique et au toucher,
    indicateur de fraîcheur. Permet déjà le cas d'usage avec 4 widgets.
 3. **Widget à plusieurs valeurs** : liste de 1 à 6 valeurs.
@@ -157,6 +163,51 @@ séparés, et une seule configuration suffit pour plusieurs valeurs.
 ### 2026-12-13 — Décision n° 3 : mini-graphe
 
 Reporté à la V2.
+
+### 2026-12-13 — Choix faits pendant le jalon 1
+
+- **URL sans `http://`** : l'app complète par `http://` pour une adresse
+  locale (IP privée, `.local`, nom sans domaine) et par `https://` sinon.
+- **Requête** : 10 s au plus, réponse de 2 Mo au plus.
+- **JSON strict** : la bibliothèque utilisée accepte un mot sans guillemets
+  comme valeur, si bien qu'une page d'erreur HTML passait pour du JSON ; ces
+  réponses sont refusées.
+- **Arbre** : entièrement déplié jusqu'à 200 nœuds, pour que la valeur soit
+  visible sans manipulation ; au-delà, deux niveaux.
+- **Unités** : °C, °F, %, ppm, W, kWh, V et A proposées en un toucher, car
+  « ° » demande un appui long sur les claviers de téléphone.
+- **Arrondi** : au plus proche, sur la valeur décimale exacte (23,65 → 23,7) ;
+  jamais de « -0,0 ». Un nombre transmis en texte (`"21.5"`) n'est arrondi
+  que si l'on choisit des décimales, car `"007"` peut être un identifiant.
+- **Configuration** : enregistrée sur le téléphone en JSON lisible, ce qui
+  facilitera l'export prévu en V2.
+
+### 2026-12-13 — Accès au réseau local (Android 17)
+
+Constaté au premier essai sur le Pixel 7a : « Le serveur a mis trop de temps
+à répondre », alors que tout marchait sur l'émulateur.
+
+- **Cause** : Android 17 bloque l'accès au réseau local des apps qui ciblent
+  l'API 37, sauf autorisation `ACCESS_LOCAL_NETWORK` (groupe « Appareils à
+  proximité »). La connexion n'échoue pas, elle expire. L'émulateur ne
+  reproduit pas le blocage : il passe par une traduction d'adresses (NAT).
+  Les essais réseau se font donc sur un vrai téléphone.
+- **Décision** : déclarer l'autorisation et la demander, plutôt que de cibler
+  l'API 36 pour y échapper : le Play Store imposera l'API 37 d'ici un an, et
+  le réseau local est le cas d'usage principal.
+- **Avant la requête**, l'app vérifie si l'adresse est locale (IP privée ou
+  de lien local, nom `.local`, ou nom qui se résout ainsi). Sans
+  autorisation, elle l'indique aussitôt au lieu d'attendre 10 s.
+- **Explication d'abord** : le texte d'Android (« trouver les appareils à
+  proximité, s'y connecter et déterminer leur position relative ») ne dit pas
+  pourquoi une app de widgets le demande. L'app affiche donc une explication
+  avec un bouton « Autoriser l'accès », et ne montre la demande d'Android
+  qu'à ce geste. Jamais à l'ouverture de l'app.
+- **Après deux refus**, Android ne montre plus la demande : le bouton devient
+  « Ouvrir les réglages ». Au retour dans l'app, la requête repart seule si
+  l'accès a été accordé.
+- **Widgets (jalon 2)** : les mises à jour en arrière-plan auront besoin de
+  cette autorisation ; le widget devra afficher l'erreur et ouvrir l'app.
 
 ## Questions ouvertes
 

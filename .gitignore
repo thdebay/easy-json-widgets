@@ -1,0 +1,17 @@
+# Gradle et Kotlin
+.gradle/
+.kotlin/
+build/
+
+# Android Studio
+/.idea/
+*.iml
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Propre à chaque machine (chemin du SDK Android)
+/local.properties
+
+# macOS
+.DS_Store

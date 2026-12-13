@@ -1,0 +1,48 @@
+{
+  "devices": {
+    "bureau": {
+      "device": "bureau",
+      "temperature": 23.76,
+      "humidity": 42.38,
+      "dew_point": 10.22,
+      "abs_humidity": 9.08,
+      "co2": 801,
+      "timestamp": "2026-12-13T16:55:08Z",
+      "isOnline": true
+    },
+    "cave": {
+      "device": "cave",
+      "temperature": 14.73,
+      "humidity": 56.83,
+      "dew_point": 6.25,
+      "abs_humidity": 7.16,
+      "co2": null,
+      "timestamp": "2026-12-13T16:54:59Z",
+      "isOnline": true
+    },
+    "exterieur": {
+      "device": "exterieur",
+      "temperature": 5.68,
+      "humidity": 77.97,
+      "dew_point": 2.14,
+      "abs_humidity": 5.54,
+      "co2": null,
+      "timestamp": "2026-12-13T16:55:27Z",
+      "isOnline": true
+    },
+    "rdc": {
+      "device": "rdc",
+      "temperature": 14.85,
+      "humidity": 47.25,
+      "dew_point": 3.71,
+      "abs_humidity": 6,
+      "co2": null,
+      "timestamp": "2026-12-13T16:55:16Z",
+      "isOnline": true
+    }
+  },
+  "ventilation": {
+    "canVentilate": true,
+    "deltaAbsHumidity": 1.62
+  }
+}
