@@ -36,8 +36,10 @@ l'écrire.
    saisir libellé, unité et nombre de décimales. L'app enregistre le chemin ;
    l'utilisateur ne le voit qu'en mode avancé.
 4. Recommencer pour les autres valeurs.
-5. **Poser un widget** sur l'écran d'accueil, cocher la ou les valeurs à
-   afficher. Terminé.
+5. **Poser un widget** : depuis l'app (bouton « Ajouter un widget », choix de
+   la valeur, puis confirmation d'Android), ou depuis la liste des widgets du
+   lanceur, qui ouvre l'écran « Choisir une valeur ». Terminé. Au jalon 3, on
+   y cochera plusieurs valeurs.
 
 ## Modèle
 
@@ -82,10 +84,6 @@ Volontairement, pour rester simple :
 - Export / import d'une configuration, pour partager un widget prêt à l'emploi.
 - Sélection dans les tableaux par clé plutôt que par position (`[0]` casse si
   l'ordre des éléments change).
-- Libellé proposé plus malin : pour `devices.bureau.temperature`, l'app propose
-  « Temperature » ; avec quatre pièces, il faut le retaper quatre fois.
-  Proposer la clé parente (« Bureau ») quand la dernière clé se répète d'un
-  objet à l'autre. Constaté en test du jalon 1 ; pourrait entrer en V1.
 
 ## Contraintes Android
 
@@ -139,6 +137,7 @@ la publier : les finitions comptent dès le départ.
    valeur et la voir formatée dans l'app. *Terminé le 2026-12-13.*
 2. **Widget à une valeur** : rafraîchissement périodique et au toucher,
    indicateur de fraîcheur. Permet déjà le cas d'usage avec 4 widgets.
+   *Terminé le 2026-12-13 sur l'émulateur ; reste à l'essayer sur le Pixel.*
 3. **Widget à plusieurs valeurs** : liste de 1 à 6 valeurs.
 4. **Publication** : icône, traductions, licence, captures, fiche Play Store.
 
@@ -209,9 +208,48 @@ Constaté au premier essai sur le Pixel 7a : « Le serveur a mis trop de temps
 - **Widgets (jalon 2)** : les mises à jour en arrière-plan auront besoin de
   cette autorisation ; le widget devra afficher l'erreur et ouvrir l'app.
 
+### 2026-12-13 — Libellé proposé
+
+Pour `devices.bureau.temperature`, l'app proposait « Temperature » ; avec
+quatre pièces, il fallait le retaper quatre fois. Règle retenue, valable pour
+n'importe quel JSON :
+
+- si la dernière clé se retrouve dans les objets voisins (`bureau`, `cave`…
+  ont tous une `temperature`), l'app propose la clé parente : « Bureau » ;
+- sinon, la dernière clé, comme avant ;
+- si ce libellé est déjà pris dans la source, les deux : « Bureau humidity ».
+
+### 2026-12-13 — Nom et identifiant
+
+- **Nom** : Easy JSON Widgets.
+- **Identifiant de package** : `com.easyjsonwidgets`. Définitif dès la
+  première publication sur le Play Store.
+
+### 2026-12-13 — Choix faits pendant le jalon 2
+
+- **Une seule tâche d'arrière-plan** (WorkManager) pour tous les widgets :
+  toutes les 15 min, seulement avec une connexion. Elle n'interroge que les
+  sources qu'un widget affiche. Le réglage par source (15, 30 ou 60 min)
+  prévu dans le contenu de la V1 n'est pas encore fait.
+- **Toucher le widget** l'actualise sur place (« Actualisation… »), sans
+  ouvrir l'app. Exception : sans accès au réseau local, le toucher ouvre
+  l'app, car Android ne permet de demander une autorisation que depuis un
+  écran.
+- **Dernières valeurs gardées** sur le téléphone. Si une mise à jour échoue,
+  le widget garde la valeur, grisée, avec l'heure de sa récupération et une
+  icône d'erreur. Chaque actualisation faite dans l'app met aussi les widgets
+  à jour.
+- **Heure** au format du téléphone ; le jour et le mois si elle ne date pas
+  du jour même.
+- **Taille du texte** : le chiffre s'adapte à la taille du widget (12 à
+  56 sp) ; la ligne de l'heure disparaît si la place manque.
+- **Poser un widget depuis l'app**, pour ne pas obliger à passer par la liste
+  des widgets du lanceur. Le bouton est masqué si le lanceur ne le permet pas.
+- **Changer la valeur** d'un widget posé : appui long, puis « Paramètres du
+  widget » (Android 12 et suivants). Si sa valeur est supprimée dans l'app,
+  le widget affiche « Touchez pour choisir une valeur ».
+
 ## Questions ouvertes
 
-- Nom de l'app et identifiant de package (nécessaires avant la première
-  publication, difficiles à changer ensuite).
 - Licence open source (GPL-3.0, Apache-2.0 ou MIT).
 - Version minimale d'Android (proposition : Android 8.0, API 26).
