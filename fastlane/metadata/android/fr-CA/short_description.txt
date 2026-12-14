@@ -1,0 +1,1 @@
+Affichez une valeur de n’importe quelle API JSON dans un widget, sans formule.

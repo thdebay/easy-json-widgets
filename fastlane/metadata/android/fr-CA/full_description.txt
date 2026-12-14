@@ -1,0 +1,34 @@
+Votre serveur domotique, votre station météo ou un service en ligne publie ses données en JSON ? Easy JSON Widgets les affiche sur votre écran d’accueil, sans formule ni code.
+
+Collez l’URL, touchez la valeur, posez le widget.
+
+COMMENT ÇA MARCHE
+1. Ajoutez une source : collez l’adresse d’une API qui renvoie du JSON, puis touchez « Tester ».
+2. L’app affiche la réponse sous forme d’arbre. Touchez la valeur qui vous intéresse : l’app retient où elle se trouve, vous n’avez aucun chemin à écrire.
+3. Donnez-lui un libellé, une unité et un nombre de décimales.
+4. Ajoutez un widget à l’écran d’accueil et choisissez la valeur à afficher.
+
+FONCTIONNALITÉS
+• Fonctionne avec n’importe quelle API JSON existante, sans rien changer côté serveur
+• Adresses locales (192.168.…, nom.local) ou sur Internet, en HTTP ou HTTPS
+• En-têtes personnalisés pour les API protégées (Authorization, par exemple)
+• Mise à jour automatique toutes les 15 minutes environ, et immédiate d’un toucher sur le widget
+• Heure de la dernière mise à jour toujours visible ; si une mise à jour échoue, la dernière valeur reste affichée, grisée
+• Texte ajusté à la taille du widget, qui se redimensionne
+• Thème clair et sombre, couleurs tirées de votre fond d’écran (Material You)
+• En français et en anglais
+
+EXEMPLES D’USAGE
+• Température et humidité de chaque pièce, depuis un Raspberry Pi ou un serveur domotique
+• Météo, qualité de l’air, taux de change
+• Production de panneaux solaires, consommation électrique
+• État d’un serveur, nombre de visiteurs, longueur d’une file d’attente
+
+VIE PRIVÉE
+Gratuite, sans publicité, sans pistage et sans compte. L’app ne contacte que les adresses que vous saisissez, et votre configuration reste sur votre téléphone. Son code source est ouvert, sous licence MIT :
+https://github.com/thdebay/easy-json-widgets
+
+BON À SAVOIR
+• Pour joindre un serveur de votre réseau local, Android 17 et les versions suivantes demandent l’autorisation « Appareils à proximité ». L’app ne s’en sert que pour interroger les adresses que vous avez saisies.
+• Android limite les mises à jour automatiques à une toutes les 15 minutes. Touchez le widget pour obtenir une valeur fraîche.
+• Pas de serveur sous la main ? Touchez « Essayer avec un exemple » sur l’écran d’accueil de l’app : elle ouvre la météo actuelle à Paris, fournie par Open-Meteo.
