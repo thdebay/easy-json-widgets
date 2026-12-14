@@ -31,5 +31,4 @@ https://github.com/thdebay/easy-json-widgets
 BON À SAVOIR
 • Pour joindre un serveur de votre réseau local, Android 17 et les versions suivantes demandent l’autorisation « Appareils à proximité ». L’app ne s’en sert que pour interroger les adresses que vous avez saisies.
 • Android limite les mises à jour automatiques à une toutes les 15 minutes. Touchez le widget pour obtenir une valeur fraîche.
-• Pour essayer sans serveur à vous, prenez une API publique, par exemple la météo d’Open-Meteo :
-https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m
+• Pas de serveur sous la main ? Touchez « Essayer avec un exemple » sur l’écran d’accueil de l’app : elle ouvre la météo actuelle à Paris, fournie par Open-Meteo.

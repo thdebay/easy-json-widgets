@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -22,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -69,6 +71,7 @@ import java.time.Instant
 @Composable
 fun HomeScreen(
     onAddSource: () -> Unit,
+    onTryExample: () -> Unit,
     onEditSource: (sourceId: String) -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
@@ -86,6 +89,7 @@ fun HomeScreen(
         onAddSource = onAddSource,
         onEditSource = onEditSource,
         onRefresh = viewModel::refresh,
+        onTryExample = onTryExample,
         localNetworkBlocked = localNetwork.blocked,
         onAllowLocalNetwork = localNetwork::request,
         onPinWidget = if (canPinWidgets) { value -> WidgetPinning.request(context, value.id) } else null,
@@ -99,6 +103,7 @@ private fun HomeContent(
     onAddSource: () -> Unit,
     onEditSource: (sourceId: String) -> Unit,
     onRefresh: () -> Unit,
+    onTryExample: () -> Unit = {},
     localNetworkBlocked: Boolean = false,
     onAllowLocalNetwork: () -> Unit = {},
     onPinWidget: ((TrackedValue) -> Unit)? = null,
@@ -142,7 +147,7 @@ private fun HomeContent(
     ) { padding ->
         when {
             !state.loaded -> Unit
-            isEmpty -> EmptyState(Modifier.padding(padding))
+            isEmpty -> EmptyState(onTryExample, Modifier.padding(padding))
             else -> PullToRefreshBox(
                 isRefreshing = state.refreshing,
                 onRefresh = onRefresh,
@@ -216,7 +221,7 @@ private val SourceStatus.json: JsonElement?
     }
 
 @Composable
-private fun EmptyState(modifier: Modifier = Modifier) {
+private fun EmptyState(onTryExample: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -232,6 +237,17 @@ private fun EmptyState(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.empty_sources_body),
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        // Sans serveur sous la main, une API publique pour essayer.
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(onClick = onTryExample) {
+            Text(stringResource(R.string.action_try_example))
+        }
+        Text(
+            text = stringResource(R.string.example_source_hint),
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )

@@ -6,6 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeRoute
 
-/** Éditeur d'une source ; [sourceId] null pour en créer une. */
+/**
+ * Éditeur d'une source ; [sourceId] null pour en créer une. [initialUrl]
+ * pré-remplit une nouvelle source, aussitôt testée (exemple de l'accueil).
+ */
 @Serializable
-data class SourceEditorRoute(val sourceId: String? = null)
+data class SourceEditorRoute(val sourceId: String? = null, val initialUrl: String? = null)
