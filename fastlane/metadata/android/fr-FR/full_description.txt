@@ -25,7 +25,8 @@ EXEMPLES D’USAGE
 • État d’un serveur, nombre de visiteurs, longueur d’une file d’attente
 
 VIE PRIVÉE
-Gratuite, sans publicité, sans pistage et sans compte. L’app ne contacte que les adresses que vous saisissez, et votre configuration reste sur votre téléphone. Son code source est ouvert.
+Gratuite, sans publicité, sans pistage et sans compte. L’app ne contacte que les adresses que vous saisissez, et votre configuration reste sur votre téléphone. Son code source est ouvert, sous licence MIT :
+https://github.com/thdebay/easy-json-widgets
 
 BON À SAVOIR
 • Pour joindre un serveur de votre réseau local, Android 17 et les versions suivantes demandent l’autorisation « Appareils à proximité ». L’app ne s’en sert que pour interroger les adresses que vous avez saisies.
