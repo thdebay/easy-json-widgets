@@ -59,6 +59,19 @@ android {
         compose = true
     }
 
+    // Langue de l'app au choix dans les réglages d'Android (13 et suivants),
+    // indépendamment de celle du téléphone : la liste des langues est tirée
+    // des dossiers values-*. Le bundle garde les deux langues dans chaque
+    // installation, sinon le Play Store n'installerait que celle du téléphone.
+    androidResources {
+        generateLocaleConfig = true
+    }
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     // Le bloc chiffré de dépendances ajouté par Google n'est lisible que par
     // le Play Store : gardé dans le bundle, retiré des APK (F-Droid le refuse).
     dependenciesInfo {
