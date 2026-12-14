@@ -5,9 +5,13 @@
   source pour le dessin ;
 - bannière 1024 × 500 et captures 1080 × 1920 encadrées, par langue.
 
-Les captures brutes de l'émulateur sont dans tools/store/captures/<langue>/
-(1.png à 4.png, voir docs/publication.md pour les refaire). Le rendu passe par
-Chrome sans fenêtre : CHROME=/chemin/vers/chrome pour un autre emplacement.
+Les captures brutes de l'émulateur sont dans tools/store/captures/<langue>/ :
+1.png l'écran d'accueil avec des widgets, 2.png le dialogue « Ajouter cette
+valeur », 3.png l'accueil de l'app, 4.png la feuille « Ajouter un widget ».
+Elles sont prises en mode démo de la barre d'état (heure, réseau et batterie
+fixes), avec deux API publiques : Open-Meteo et Frankfurter. Le rendu passe
+par Chrome sans fenêtre : CHROME=/chemin/vers/chrome pour un autre
+emplacement.
 
 Usage : python3 tools/store/make_graphics.py
 """

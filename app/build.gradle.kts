@@ -7,9 +7,10 @@ plugins {
 }
 
 // Clé d'envoi au Play Store, lue dans keystore.properties à la racine du
-// projet (jamais commité, voir docs/publication.md). Sans ce fichier, la
-// version release est signée avec la clé de debug : assez pour l'essayer en
-// local, mais le Play Store la refuse.
+// projet, jamais commité : storeFile (chemin complet du fichier .jks),
+// storePassword, keyAlias, keyPassword. Sans ce fichier, la version release
+// est signée avec la clé de debug : assez pour l'essayer en local, mais le
+// Play Store la refuse.
 val keystoreProperties = rootProject.file("keystore.properties")
     .takeIf { it.exists() }
     ?.let { file -> Properties().apply { file.inputStream().use(::load) } }

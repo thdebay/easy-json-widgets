@@ -17,8 +17,11 @@ build/
 .DS_Store
 
 # Clé d'envoi au Play Store et ses mots de passe : à garder hors du dépôt,
-# et sauvegardés ailleurs (voir docs/publication.md)
+# et à sauvegarder ailleurs
 /keystore.properties
 *.jks
 *.keystore
-docs/publication.md
+
+# Documents de travail, gardés hors du dépôt public
+/docs/perimetre.md
+/docs/publication.md
