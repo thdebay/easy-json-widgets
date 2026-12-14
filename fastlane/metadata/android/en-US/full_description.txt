@@ -31,5 +31,4 @@ https://github.com/thdebay/easy-json-widgets
 GOOD TO KNOW
 • To reach a server on your local network, Android 17 and later ask for the “Nearby devices” permission. The app only uses it to query the addresses you entered.
 • Android limits automatic updates to one every 15 minutes. Tap the widget for a fresh value.
-• To try it without a server of your own, use a public API, such as Open-Meteo’s weather:
-https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m
+• No server at hand? Tap “Try an example” on the app’s home screen: it opens the current weather in Paris, from Open-Meteo.

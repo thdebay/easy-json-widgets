@@ -55,6 +55,12 @@ TEXTS = {
 }
 
 
+# Fiches qui reprennent celles d'une autre langue : le Play Store ne montre
+# pas forcément la fiche fr-FR aux téléphones réglés en français du Canada.
+ALIASES = {"fr-CA": "fr-FR"}
+TEXTS.update({alias: TEXTS[source] for alias, source in ALIASES.items()})
+
+
 def colors():
     """Couleurs nommées de l'icône (res/values/ic_launcher_colors.xml)."""
     tree = ET.parse(RES / "values/ic_launcher_colors.xml")
@@ -147,6 +153,10 @@ def page(body: str, background: str) -> str:
 
 
 def main():
+    for alias, source in ALIASES.items():
+        texts = METADATA / alias
+        shutil.rmtree(texts, ignore_errors=True)
+        shutil.copytree(METADATA / source, texts, ignore=shutil.ignore_patterns("images"))
     bg = colors()["ic_launcher_background"]
     glyph = icon_svg_paths()
 
@@ -183,7 +193,7 @@ def main():
         shutil.rmtree(shots, ignore_errors=True)
         shots.mkdir()
         for n, caption in enumerate(text["captions"], start=1):
-            capture = CAPTURES / locale / f"{n}.png"
+            capture = CAPTURES / ALIASES.get(locale, locale) / f"{n}.png"
             frame = page(f"""
 <div style="height:100%;display:flex;flex-direction:column;align-items:center">
   <div style="height:330px;width:920px;display:flex;align-items:center;justify-content:center;text-align:center;

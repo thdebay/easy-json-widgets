@@ -21,6 +21,8 @@
     <!-- Écran d'accueil -->
     <string name="empty_sources_title">No source yet</string>
     <string name="empty_sources_body">Add the URL of a JSON API, then choose the values to show.</string>
+    <string name="action_try_example">Try an example</string>
+    <string name="example_source_hint">Current weather in Paris, from Open-Meteo.com</string>
     <string name="source_loading">Loading…</string>
     <string name="source_updated_at">Updated at %1$s</string>
     <string name="source_no_values">No value chosen yet. Tap to edit this source.</string>

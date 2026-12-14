@@ -79,7 +79,8 @@ class SourceEditorViewModel(
 ) : AndroidViewModel(application) {
 
     private val store = application.configStore
-    private val existingId = savedStateHandle.toRoute<SourceEditorRoute>().sourceId
+    private val route = savedStateHandle.toRoute<SourceEditorRoute>()
+    private val existingId = route.sourceId
     private val sourceId = existingId ?: UUID.randomUUID().toString()
 
     // État en mémoire Compose plutôt qu'en StateFlow : les champs de saisie
@@ -119,6 +120,12 @@ class SourceEditorViewModel(
                 savedContent = state.content
                 test()
             }
+        } else if (route.initialUrl != null) {
+            state = state.copy(url = route.initialUrl)
+            // Rien à perdre tant qu'aucune valeur n'est ajoutée : quitter
+            // l'exemple aussitôt ne demande pas de confirmation.
+            savedContent = state.content
+            test()
         }
     }
 

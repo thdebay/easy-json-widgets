@@ -20,6 +20,8 @@
     <!-- Écran d'accueil -->
     <string name="empty_sources_title">Aucune source pour l’instant</string>
     <string name="empty_sources_body">Ajoutez l’URL d’une API JSON, puis choisissez les valeurs à afficher.</string>
+    <string name="action_try_example">Essayer avec un exemple</string>
+    <string name="example_source_hint">Météo actuelle à Paris, fournie par Open-Meteo.com</string>
     <string name="source_loading">Chargement…</string>
     <string name="source_updated_at">Mis à jour à %1$s</string>
     <string name="source_no_values">Aucune valeur choisie. Touchez pour modifier cette source.</string>
