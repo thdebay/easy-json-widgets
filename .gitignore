@@ -21,3 +21,4 @@ build/
 /keystore.properties
 *.jks
 *.keystore
+docs/publication.md

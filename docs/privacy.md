@@ -53,7 +53,7 @@ date.
 
 ## Contact
 
-[ADRESSE E-MAIL DE CONTACT]
+contact@thomasdebay.com
 
 ---
 
@@ -108,4 +108,4 @@ Any change to this policy will be published at this address, with its date.
 
 ## Contact
 
-[CONTACT EMAIL ADDRESS]
+contact@thomasdebay.com
