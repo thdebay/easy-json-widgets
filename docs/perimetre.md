@@ -140,6 +140,8 @@ la publier : les finitions comptent dès le départ.
    *Terminé le 2026-12-13 sur l'émulateur ; reste à l'essayer sur le Pixel.*
 3. **Widget à plusieurs valeurs** : liste de 1 à 6 valeurs.
 4. **Publication** : icône, traductions, licence, captures, fiche Play Store.
+   *Préparée le 2026-12-14 (voir `docs/publication.md`) ; restent la licence,
+   le compte développeur et le test fermé.*
 
 ## Journal des décisions
 
@@ -249,7 +251,28 @@ n'importe quel JSON :
   widget » (Android 12 et suivants). Si sa valeur est supprimée dans l'app,
   le widget affiche « Touchez pour choisir une valeur ».
 
+### 2026-12-14 — Icône et fiche Play Store
+
+- **Icône** : piste A parmi trois, des accolades blanches (le JSON) autour
+  d'un carré orange (la valeur), sur fond bleu `#1F4FA0`. C'est la plus
+  lisible en petit, et elle marche en icône à thème d'une seule couleur.
+- **Fiche** en anglais (langue par défaut) et en français, au format
+  Fastlane dans `fastlane/metadata/android/`, que F-Droid lit aussi.
+- **Captures** faites avec deux API publiques (météo Open-Meteo, taux de
+  change Frankfurter) plutôt qu'avec le serveur personnel : aucune adresse
+  privée dans des images publiques, et elles montrent que l'app accepte
+  n'importe quelle API.
+- **Version 1.0.0**. Clé d'envoi hors du dépôt ; Google Play signe l'app
+  distribuée.
+- **Libellé proposé**, règle affinée : une clé ne compte comme partagée entre
+  voisins que si elle y porte le même genre de valeur. Dans la réponse
+  d'Open-Meteo, `current_units.temperature_2m` vaut `"°C"` et
+  `current.temperature_2m` un nombre : l'app proposait « Current ».
+
 ## Questions ouvertes
 
 - Licence open source (GPL-3.0, Apache-2.0 ou MIT).
-- Version minimale d'Android (proposition : Android 8.0, API 26).
+- Version minimale d'Android : Android 8.0 (API 26) dans la configuration
+  actuelle, à confirmer.
+- Libellé sous l'icône : « Easy JSON Widgets » est souvent coupé par les
+  lanceurs ; « JSON Widgets » tiendrait.

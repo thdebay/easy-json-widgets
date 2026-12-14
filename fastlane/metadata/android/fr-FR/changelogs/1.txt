@@ -1,0 +1,1 @@
+Première version : des widgets à une valeur, alimentés par n’importe quelle API JSON.

@@ -1,0 +1,1 @@
+First release: single-value widgets, fed by any JSON API.

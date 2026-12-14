@@ -1,0 +1,34 @@
+Does your home automation server, weather station or an online service publish its data as JSON? Easy JSON Widgets puts it on your home screen, with no formulas and no code.
+
+Paste the URL, tap the value, add the widget.
+
+HOW IT WORKS
+1. Add a source: paste the address of an API that returns JSON, then tap “Test”.
+2. The app shows the response as a tree. Tap the value you want: the app remembers where it is, so there is no path to write.
+3. Give it a label, a unit and a number of decimals.
+4. Add a widget to your home screen and pick the value to show.
+
+FEATURES
+• Works with any existing JSON API, with no change on the server side
+• Local addresses (192.168.…, name.local) or Internet ones, over HTTP or HTTPS
+• Custom headers for protected APIs (Authorization, for example)
+• Automatic updates about every 15 minutes, and instant ones with a tap on the widget
+• Time of the last update always visible; if an update fails, the last value stays on screen, greyed out
+• Text sized to fit the widget, which you can resize
+• Light and dark themes, colours taken from your wallpaper (Material You)
+• In English and French
+
+WHAT YOU CAN SHOW
+• Temperature and humidity in each room, from a Raspberry Pi or a home automation server
+• Weather, air quality, exchange rates
+• Solar panel output, power consumption
+• Server status, visitor counts, queue lengths
+
+PRIVACY
+Free, with no ads, no tracking and no account. The app only contacts the addresses you enter, and your configuration stays on your phone. Its source code is open.
+
+GOOD TO KNOW
+• To reach a server on your local network, Android 17 and later ask for the “Nearby devices” permission. The app only uses it to query the addresses you entered.
+• Android limits automatic updates to one every 15 minutes. Tap the widget for a fresh value.
+• To try it without a server of your own, use a public API, such as Open-Meteo’s weather:
+https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m

@@ -1,12 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Clé d'envoi au Play Store, lue dans keystore.properties à la racine du
+// projet (jamais commité, voir docs/publication.md). Sans ce fichier, la
+// version release est signée avec la clé de debug : assez pour l'essayer en
+// local, mais le Play Store la refuse.
+val keystoreProperties = rootProject.file("keystore.properties")
+    .takeIf { it.exists() }
+    ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
+
 android {
-    // Nom provisoire : identifiant à choisir avant la première publication
-    // (voir docs/perimetre.md, questions ouvertes).
     namespace = "com.easyjsonwidgets"
     compileSdk = 37
 
@@ -15,11 +23,23 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        if (keystoreProperties != null) {
+            create("upload") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -36,6 +56,13 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    // Le bloc chiffré de dépendances ajouté par Google n'est lisible que par
+    // le Play Store : gardé dans le bundle, retiré des APK (F-Droid le refuse).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
     }
 }
 

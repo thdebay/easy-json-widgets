@@ -15,3 +15,9 @@ build/
 
 # macOS
 .DS_Store
+
+# Clé d'envoi au Play Store et ses mots de passe : à garder hors du dépôt,
+# et sauvegardés ailleurs (voir docs/publication.md)
+/keystore.properties
+*.jks
+*.keystore

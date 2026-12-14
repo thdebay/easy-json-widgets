@@ -30,6 +30,20 @@ class LabelSuggestionTest {
     }
 
     @Test
+    fun `une meme cle qui porte un autre genre de valeur ne compte pas`() {
+        // Forme des réponses d'Open-Meteo : les unités à côté des valeurs.
+        val weather = """{"current_units": {"temperature_2m": "°C"}, "current": {"temperature_2m": 9.1}}"""
+        assertEquals("Temperature_2m", suggest(weather, "current.temperature_2m"))
+        assertEquals("Temperature_2m", suggest(weather, "current_units.temperature_2m"))
+        // Un capteur sans mesure (null) ne fait pas perdre le nom des pièces.
+        val rooms = """{"r": {"a": {"t": 1}, "b": {"t": null}, "c": {"t": 2.5}}}"""
+        assertEquals("A", suggest(rooms, "r.a.t"))
+        assertEquals("B", suggest(rooms, "r.b.t"))
+        // Seul le bureau a un capteur de CO₂ ; les autres pièces valent null.
+        assertEquals("Bureau", suggestLatest("devices.bureau.co2"))
+    }
+
+    @Test
     fun `un libelle deja pris est complete par la cle`() {
         assertEquals("Bureau humidity", suggestLatest("devices.bureau.humidity", "Bureau"))
         // Comparaison sans tenir compte de la casse.

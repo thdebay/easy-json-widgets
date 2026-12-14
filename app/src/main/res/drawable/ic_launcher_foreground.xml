@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Icône de l'app : des accolades (le JSON) autour d'une valeur. Tout tient
+     dans la zone sûre des icônes adaptatives (cercle de rayon 33 au centre). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M48,34 C42,34 42,38 42,44 L42,50 C42,53 40,54 36,54 C40,54 42,55 42,58 L42,64 C42,70 42,74 48,74"
-        android:strokeWidth="5"
+        android:pathData="M41,34 C35,34 35,38 35,44 L35,50 C35,53 33,54 29,54 C33,54 35,55 35,58 L35,64 C35,70 35,74 41,74"
+        android:strokeWidth="5.5"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="M60,34 C66,34 66,38 66,44 L66,50 C66,53 68,54 72,54 C68,54 66,55 66,58 L66,64 C66,70 66,74 60,74"
-        android:strokeWidth="5"
+        android:pathData="M67,34 C73,34 73,38 73,44 L73,50 C73,53 75,54 79,54 C75,54 73,55 73,58 L73,64 C73,70 73,74 67,74"
+        android:strokeWidth="5.5"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
+    <path
+        android:pathData="M50.5,46.5 L57.5,46.5 A4,4 0 0 1 61.5,50.5 L61.5,57.5 A4,4 0 0 1 57.5,61.5 L50.5,61.5 A4,4 0 0 1 46.5,57.5 L46.5,50.5 A4,4 0 0 1 50.5,46.5 Z"
+        android:fillColor="@color/ic_launcher_accent" />
 </vector>
