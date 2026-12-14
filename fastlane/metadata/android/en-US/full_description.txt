@@ -25,7 +25,8 @@ WHAT YOU CAN SHOW
 • Server status, visitor counts, queue lengths
 
 PRIVACY
-Free, with no ads, no tracking and no account. The app only contacts the addresses you enter, and your configuration stays on your phone. Its source code is open.
+Free, with no ads, no tracking and no account. The app only contacts the addresses you enter, and your configuration stays on your phone. Its source code is open, under the MIT license:
+https://github.com/thdebay/easy-json-widgets
 
 GOOD TO KNOW
 • To reach a server on your local network, Android 17 and later ask for the “Nearby devices” permission. The app only uses it to query the addresses you entered.
