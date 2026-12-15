@@ -44,6 +44,20 @@ the layout used by Fastlane and F-Droid. `python3 tools/store/make_graphics.py`
 regenerates the images from the raw emulator captures in
 `tools/store/captures/` (requires Google Chrome).
 
+Releases are uploaded with [gplay](https://github.com/tamtom/play-console-cli), a Google Play
+Console CLI, which reads the same listing directory. For example, to the
+internal testing track:
+
+```sh
+./gradlew bundleRelease
+gplay release --package com.easyjsonwidgets --track internal \
+  --bundle app/build/outputs/bundle/release/app-release.aab \
+  --release-notes "$(python3 tools/store/release_notes.py)"
+```
+
+`tools/store/release_notes.py` gathers the release notes of every language
+for the current `versionCode`.
+
 ## License
 
 [MIT](LICENSE)

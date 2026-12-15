@@ -22,6 +22,10 @@ build/
 *.jks
 *.keystore
 
+# Réglages locaux de gplay (outil d'envoi au Play Store) : peuvent contenir
+# le chemin de la clé du compte de service
+/.gplay/
+
 # Documents de travail, gardés hors du dépôt public
 /docs/perimetre.md
 /docs/publication.md
